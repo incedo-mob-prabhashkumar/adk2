@@ -16,7 +16,7 @@ PowerShell:
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install google-adk litellm ddgs python-dotenv ipykernel
+python -m pip install -r requirements.txt
 ```
 
 In VS Code, open the notebook and select the `.venv` Python environment as its
@@ -62,6 +62,7 @@ then start Ollama and pull the configured model. With the virtual environment
 active, start the API:
 
 ```powershell
+python -m pip install -r fastapi_agent/requirements.txt
 python -m uvicorn fastapi_agent.api:app --reload --host 127.0.0.1 --port 8000
 ```
 

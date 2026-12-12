@@ -1,0 +1,7 @@
+google-adk
+fastapi
+uvicorn
+litellm
+ddgs
+python-dotenv
+ipykernel
