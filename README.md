@@ -4,6 +4,8 @@ This workspace contains two Google Agent Development Kit (ADK) notebooks:
 
 - `agentadk1.ipynb` builds an agent that uses a local Ollama model.
 - `agentadkday2.ipynb` builds agents with the Gemini API.
+- `fastapi_agent/` exposes an ADK agent with the same ADK-info and web-search
+  tools as `agentadk1.ipynb` through a local FastAPI service.
 
 ## Set up a local Python environment
 
@@ -52,6 +54,33 @@ sets `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `LOCAL_MODEL`, and
 `OPENAI_FALLBACK_MODEL` directly, so those values in `.env` do not override the
 cell. The `.env.example` values also document the local settings written to
 `sample_agent/.env` by the notebook.
+
+## Run the FastAPI sample agent
+
+From the workspace root, copy `.env.example` to `.env` if you have not already,
+then start Ollama and pull the configured model. With the virtual environment
+active, start the API:
+
+```powershell
+python -m uvicorn fastapi_agent.api:app --reload --host 127.0.0.1 --port 8000
+```
+
+The API is intended for local development and has no authentication. Check
+`http://127.0.0.1:8000/health` for service health, or open
+`http://127.0.0.1:8000/docs` to try the endpoints.
+
+Send a message to `POST http://127.0.0.1:8000/chat`:
+
+```json
+{
+  "message": "What is Google ADK, and what are the latest updates?",
+  "user_id": "local-user"
+}
+```
+
+The response includes a `session_id`. Pass that ID with the same `user_id` in
+subsequent requests to continue the conversation. Sessions are held in memory
+and are lost when the service restarts.
 
 ## Run the notebooks
 
